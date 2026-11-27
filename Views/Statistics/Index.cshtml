@@ -1,0 +1,27 @@
+@model IEnumerable<ExerciseStatistic>
+
+<h1>Moje statystyki</h1>
+    <p>Dane z sesji rozpoczętych w ciągu ostatnich 28 dni.</p>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Typ ćwiczenia</th>
+                <th>Liczba wykonań</th>
+                <th>Łączna liczba powtórzeń</th>
+                <th>Średnie obciążenie</th>
+                <th>Maksymalne obciążenie</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var x in Model){
+                <tr>
+                    <td>@x.ExerciseName</td>
+                    <td>@x.TimesPerformed</td>
+                    <td>@x.TotalRepetitions</td>
+                    <td>@x.AverageWeight.ToString("0.##") kg</td>
+                    <td>@x.MaxWeight.ToString("0.##") kg</td>
+                </tr>}
+            </tbody>
+        </table>
+        @if(!Model.Any()){
+            <p>Brak danych z ostatnich czterech tygodni.</p>}

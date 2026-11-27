@@ -1,0 +1,35 @@
+@model TrainingSession
+
+@{
+    ViewData["Title"] = "Edytuj sesję";
+}
+<h1>Edytuj sesję</h1>
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger">
+    </div>
+    <div class="mb-3">
+        <label asp-for="StartTime" class="form-label">
+        </label>
+        <input asp-for="StartTime" class="form-control"/>
+        <span asp-validation-for="StartTime" class="text-danger">
+        </span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="EndTime" class="form-label">
+        </label>
+        <input asp-for="EndTime" class="form-control"/>
+        <small class="text-muted">Koniec musi być później niż początek; maksymalnie 12 godzin.</small>
+        <span asp-validation-for="EndTime" class="text-danger">
+        </span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label">
+        </label>
+        <textarea asp-for="Notes" class="form-control">
+        </textarea>
+        <span asp-validation-for="Notes" class="text-danger">
+        </span>
+    </div>
+    <button class="btn btn-success">Zapisz</button>
+    <a asp-action="Index" class="btn btn-secondary">Anuluj</a>
+</form>

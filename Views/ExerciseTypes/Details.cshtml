@@ -1,0 +1,10 @@
+@model ExerciseType
+
+<h1>Szczegóły ćwiczenia</h1>
+<dl>
+    <dt>Nazwa ćwiczenia</dt>
+    <dd>@Model.Name</dd>
+    <dt>Opis</dt>
+    <dd>@Model.Description</dd>
+</dl>
+<a asp-action="Index">Powrót</a>

@@ -1,0 +1,51 @@
+@model PerformedExercise
+
+@{
+    ViewData["Title"] = "Dodaj wykonane ćwiczenie";
+}
+<h1>Dodaj wykonane ćwiczenie</h1>
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger">
+    </div>
+    <div class="mb-3">
+        <label asp-for="TrainingSessionId" class="form-label">
+        </label>
+        <select asp-for="TrainingSessionId" asp-items="ViewBag.TrainingSessionId" class="form-select">
+            <option value="">Wybierz sesję</option>
+        </select>
+        <span asp-validation-for="TrainingSessionId" class="text-danger">
+        </span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ExerciseTypeId" class="form-label">
+        </label>
+        <select asp-for="ExerciseTypeId" asp-items="ViewBag.ExerciseTypeId" class="form-select">
+            <option value="">Wybierz ćwiczenie</option>
+        </select>
+        <span asp-validation-for="ExerciseTypeId" class="text-danger">
+        </span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Weight" class="form-label">
+        </label>
+        <input asp-for="Weight" class="form-control"/>
+        <span asp-validation-for="Weight" class="text-danger">
+        </span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Sets" class="form-label">
+        </label>
+        <input asp-for="Sets" class="form-control"/>
+        <span asp-validation-for="Sets" class="text-danger">
+        </span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Repetitions" class="form-label">
+        </label>
+        <input asp-for="Repetitions" class="form-control"/>
+        <span asp-validation-for="Repetitions" class="text-danger">
+        </span>
+    </div>
+    <button class="btn btn-success">Zapisz</button>
+    <a asp-action="Index" class="btn btn-secondary">Anuluj</a>
+</form>

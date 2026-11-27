@@ -1,0 +1,32 @@
+@model IEnumerable<PerformedExercise>
+
+<div class="d-flex justify-content-between">
+        <h1>Wykonane ćwiczenia</h1>
+        <a asp-action="Create" class="btn btn-success align-self-center">Dodaj ćwiczenie</a>
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Sesja</th>
+                <th>Ćwiczenie</th>
+                <th>Obciążenie</th>
+                <th>Serie</th>
+                <th>Powtórzenia</th>
+                <th>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var x in Model){
+                <tr>
+                    <td>@x.TrainingSession?.StartTime.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@x.ExerciseType?.Name</td>
+                    <td>@x.Weight kg</td>
+                    <td>@x.Sets</td>
+                    <td>@x.Repetitions</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@x.Id">Szczegóły</a> | <a asp-action="Edit" asp-route-id="@x.Id">Edytuj</a> | <a asp-action="Delete" asp-route-id="@x.Id">Usuń</a>
+                    </td>
+                </tr>}
+            </tbody>
+        </table>

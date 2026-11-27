@@ -1,0 +1,9 @@
+@model PerformedExercise
+
+<h1>Usuń wykonane ćwiczenie</h1>
+<p>Czy usunąć: <strong>@Model.ExerciseType?.Name</strong>, @Model.Sets × @Model.Repetitions?</p>
+<form method="post">
+    <input type="hidden" asp-for="Id"/>
+    <button class="btn btn-danger">Usuń</button>
+    <a asp-action="Index" class="btn btn-secondary">Anuluj</a>
+</form>

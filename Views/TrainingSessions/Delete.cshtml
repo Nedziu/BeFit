@@ -1,0 +1,9 @@
+@model TrainingSession
+
+<h1>Usuń sesję</h1>
+<p>Czy usunąć sesję z @Model.StartTime.ToString("dd.MM.yyyy HH:mm") wraz z ćwiczeniami?</p>
+<form method="post">
+    <input type="hidden" asp-for="Id"/>
+    <button class="btn btn-danger">Usuń</button>
+    <a asp-action="Index" class="btn btn-secondary">Anuluj</a>
+</form>

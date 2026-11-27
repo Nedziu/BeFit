@@ -1,0 +1,16 @@
+@model PerformedExercise
+
+<h1>Szczegóły wykonanego ćwiczenia</h1>
+<dl>
+    <dt>Sesja treningowa</dt>
+    <dd>@Model.TrainingSession?.StartTime.ToString("dd.MM.yyyy HH:mm")</dd>
+    <dt>Typ ćwiczenia</dt>
+    <dd>@Model.ExerciseType?.Name</dd>
+    <dt>Obciążenie</dt>
+    <dd>@Model.Weight kg</dd>
+    <dt>Liczba serii</dt>
+    <dd>@Model.Sets</dd>
+    <dt>Powtórzenia w serii</dt>
+    <dd>@Model.Repetitions</dd>
+</dl>
+<a asp-action="Index">Powrót</a>

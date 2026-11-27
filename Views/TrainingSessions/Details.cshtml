@@ -1,0 +1,18 @@
+@model TrainingSession
+
+<h1>Szczegóły sesji</h1>
+<dl>
+    <dt>Początek treningu</dt>
+    <dd>@Model.StartTime.ToString("dd.MM.yyyy HH:mm")</dd>
+    <dt>Koniec treningu</dt>
+    <dd>@Model.EndTime.ToString("dd.MM.yyyy HH:mm")</dd>
+    <dt>Notatka</dt>
+    <dd>@Model.Notes</dd>
+</dl>
+<a class="btn btn-success" asp-controller="PerformedExercises" asp-action="Create" asp-route-sessionId="@Model.Id">Dodaj ćwiczenie</a>
+<h2 class="mt-4">Ćwiczenia w sesji</h2>
+<ul>
+    @foreach(var x in Model.Exercises){
+        <li>@x.ExerciseType?.Name: @x.Sets × @x.Repetitions, @x.Weight kg</li>}
+    </ul>
+    <a asp-action="Index">Powrót</a>

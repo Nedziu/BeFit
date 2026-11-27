@@ -1,0 +1,35 @@
+@model IEnumerable<ExerciseType>
+
+@{
+        ViewData["Title"] = "Typy ćwiczeń";
+    }
+    <div class="d-flex justify-content-between">
+        <h1>Typy ćwiczeń</h1>
+        @if(User.IsInRole("Administrator")){
+            <a asp-action="Create" class="btn btn-success align-self-center">Dodaj</a>}
+        </div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Nazwa ćwiczenia</th>
+                    <th>Opis</th>
+                    <th>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var x in Model){
+                    <tr>
+                        <td>@x.Name</td>
+                        <td>@x.Description</td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@x.Id">Szczegóły</a>
+                            @if(User.IsInRole("Administrator")){
+                                <text> | </text>
+                                <a asp-action="Edit" asp-route-id="@x.Id">Edytuj</a>
+                                <text> | </text>
+                                <a asp-action="Delete" asp-route-id="@x.Id">Usuń</a>}
+                            </td>
+                        </tr>}
+                    </tbody>
+                </table>
